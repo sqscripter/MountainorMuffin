@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+  </head>
+  <body>
+    <style>
+      
+      
+      @keyframes background {
+        0% {
+          background: rgb(0, 120, 194);
+        }
+        50% {
+          background: rgb(0, 191, 194);
+        }
+        100% {
+          background: rgb(0, 120, 194);
+        }
+      }
+      @keyframes rotatebutton{
+        0%{
+          transform: rotate(0deg);
+        }
+        
+        100%{
+          transform: rotate(5deg) scale(1.1);
+        }
+      }
+      @keyframes rotatebuttonalt{
+        0%{
+          transform: rotate(0deg);
+        }
+        
+        100%{
+          transform: rotate(-5deg) scale(1.1);
+        }
+      }
+      @keyframes gallerybutton{
+        0%{
+          background: url("https://hikemtshasta.com/wp-content/uploads/2019/01/Little-Lenticular-1.gif?w=627");
+        background-size: cover;
+        }
+        25%{
+          background:url("https://hikemtshasta.com/wp-content/uploads/2021/02/new-coquette.gif");
+        background-size: cover;
+        }
+        50%{
+          background:url("https://hikemtshasta.com/wp-content/uploads/2021/02/lenticular-reflection-sunrise.gif");
+        background-size: cover;
+        }
+        75{
+          background:url("https://hikemtshasta.com/wp-content/uploads/2020/04/mccloud-sunrise.gif");
+        background-size: cover;
+        }
+        100%{
+          background:url("https://hikemtshasta.com/wp-content/uploads/2019/12/christmas-lenticular.gif?w=627");
+        background-size: cover;
+        }
+      }
+      
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      
+      body {
+        animation-name: background;
+        animation-duration: 10s;
+        animation-timing-function: ease-in;
+        animation-iteration-count: infinite;
+        animation-play-state: running;
+        font-family: “Lucida Console”, “Lucida Sans Typewriter”, Monaco, “Bitstream Vera Sans Mono”, monospace;
+        
+      }
+      
+      #optionsbox {
+  padding: 10px;
+  background: rgb(107, 14, 200);
+  width: 25%;
+  text-align: center;
+  border-radius: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+      
+      #mutebutton {
+        height: 3vw;
+        background: grey;
+        border-radius: 5px;
+        margin: 10px;
+      }
+      #play{
+        width:90%;
+        height:7vw;
+        margin:10px;
+      
+        border-radius: 10px;
+        border: none;
+        background: rgb(230, 191, 0);
+        cursor: pointer;
+        color: white;
+        font-family: “Lucida Console”, “Lucida Sans Typewriter”, Monaco, “Bitstream Vera Sans Mono”, monospace;
+        font-size: 4vw;
+        opacity: 100%;
+      }
+      #play:hover{
+        animation-name: rotatebuttonalt;
+        animation-duration: 1s;
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+      }
+      #gallery{
+        width:90%;
+        height:7vw;
+        margin:10px;
+        border-radius: 10px;
+        border: none;
+        background-size: cover;
+        cursor: pointer;
+        color: white;
+        font-family: “Lucida Console”, “Lucida Sans Typewriter”, Monaco, “Bitstream Vera Sans Mono”, monospace;
+        font-size: 4vw;
+        opacity: 100%;
+         animation-name: gallerybutton;
+        animation-duration: 20s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        animation-play-state: running;
+      }
+      #gallery:hover{
+        animation-name: rotatebutton;
+        animation-duration: 1s;
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+        animation-timing-function: ease-out;
+        color:black;
+      }
+      #muffinormountainicons{
+        height:7vw;
+      }
+      #title{
+        display: flex;
+  /* Optional: Adjust alignment and spacing */
+  justify-content: space-between; /* Distributes space between items */
+  align-items: center;
+  text-align: center;
+  font-size: 1.2vw;
+  color:white;
+  margin: 1vw;
+      }
+    </style>
+    
+    <!-- Notes for publication:
+    Hover sound needs to be in the repository, otherwise it is blocked
+    Add gallery and quote authors of the images
+    
+    -->
+    
+    <div id="optionsbox">
+      <div id="title">
+       <h1 style="color:orange;">Mountain</h1> or <h1 style="color:rgb(0, 219, 55);">Muffin?</h1>
+      </div>
+      <a href="/play"><button id="play" onmouseover="hoverSound()" >Play</button>
+ </a> 
+ <a href="/gallery"><button id="gallery" onmouseover="hoverSound()" >Gallery</button>
+ </a> 
+ </div>
+    
+    <audio src="https://www.myinstants.com/media/sounds/dog-clicker_IygBqAk.mp3" id="hoveraudio"></audio>
+    
+    <script>
+      function hoverSound(){
+        var hoveraudio = document.getElementById("hoveraudio");
+        hoveraudio.play();
+        
+      }
+      
+    </script>
+  </body>
+</html>
